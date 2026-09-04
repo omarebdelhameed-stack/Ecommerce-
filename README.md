@@ -1,16 +1,77 @@
-# e_commerce
+# Route E-Commerce App
 
-A new Flutter project.
+A Flutter e-commerce mobile application focused on a clean and user-friendly shopping experience.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- User registration and login
+- Product browsing
+- Product categories
+- Product details
+- Search
+- Favorites / Wishlist
+- Shopping cart
+- Add, remove, and update cart quantities
+- User profile management
+- Update user information
+- Change password
+- Remote API integration
+- Local user/session data handling
 
-A few resources to get you started if this is your first Flutter project:
+## Architecture
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The project is organized using **MVVM** and **Clean Architecture** principles.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Main layers
+
+- **Presentation / Feature**
+    - Screens
+    - ViewModels
+    - Cubit / States
+- **Domain**
+    - Entities
+    - Repository contracts
+    - Use cases
+- **Data**
+    - Models / DTOs
+    - Remote data sources
+    - Repository implementations
+    - API manager
+- **Core**
+    - Reusable widgets
+    - Resources
+    - Validation
+    - Shared utilities
+
+## Technologies
+
+- Flutter
+- Dart
+- MVVM
+- Clean Architecture
+- BLoC / Cubit
+- REST APIs
+- HTTP / Dio
+- GetIt
+- Injectable
+- Shared Preferences
+- JSON
+- Git & GitHub
+
+## Project Structure
+
+```text
+lib/
+└── e_commerce/
+    ├── core/
+    ├── data/
+    ├── di/
+    ├── domain/
+    └── feature/
+        ├── auth/
+        ├── cart/
+        └── homeScreen/
+            ├── category_tab/
+            ├── fav_tab/
+            ├── home_tab/
+            └── profile_tab/
