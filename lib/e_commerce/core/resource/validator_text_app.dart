@@ -3,7 +3,7 @@ import 'app_text.dart';
 
 class ValidatorTextApp{
   static String? validatorName (String name){
-    if( name ==  null || name == name.trim().isEmpty){
+    if( name ==  null ||  name.trim().isEmpty){
       return AuthText.isEmptyName;
     }
     return null ;
@@ -11,7 +11,7 @@ class ValidatorTextApp{
 
 
   static String? validatorEmail (String email){
-    if( email == null ||email == email.trim().isEmpty){
+    if( email == null || email.trim().isEmpty){
       return AuthText.isEmptyEmail;
     }
     final bool emailValid =
@@ -24,18 +24,18 @@ class ValidatorTextApp{
   }
 
   static String? validatorPassword (String password){
-    if( password == null ||password == password.trim().isEmpty){
+    if( password == null || password.trim().isEmpty){
       return AuthText.isEmptyPassword;
     }
 
-    if(password.length > 6){
+    if(password.length < 6){
       return AuthText.PasswordNotValid;
     }
     return null ;
   }
 
   static String? validatorRePassword (String rePassword , String password){
-    if( rePassword == null ||rePassword == rePassword.trim().isEmpty){
+    if( rePassword == null || rePassword.trim().isEmpty){
       return AuthText.isEmptyPassword;
     }
 
@@ -47,11 +47,11 @@ class ValidatorTextApp{
   }
 
   static String? validatorPhone (String phone){
-    if( phone == null ||phone == phone.trim().isEmpty){
+    if( phone == null || phone.trim().isEmpty){
       return AuthText.isEmptyPassword;
     }
 
-    if(phone.length > 11){
+    if(phone.length < 11){
       return AuthText.PhoneNotValid;
     }
     return null ;

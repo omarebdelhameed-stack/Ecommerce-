@@ -25,6 +25,11 @@ class AuthText {
   static const String PasswordNotValid = 'Password should be at least 6 chars ';
   static const String rePasswordNotValid = 'Confirm Password does not match Password';
   static const String PhoneNotValid = 'Phone not valid';
+  static const String currentPassword = 'Current Password';
+  static const String enterCurrentPassword = 'Enter Current Password';
+  static const String changePassword = 'Change Password';
+  static const String changeNameEmail = 'Change Name & Email';
+
 
 
 

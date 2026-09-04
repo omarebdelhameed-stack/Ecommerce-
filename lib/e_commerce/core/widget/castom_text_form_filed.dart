@@ -4,15 +4,18 @@ import '../resource/color_app_ecommerce.dart';
 
 class castomTextFormFiled extends StatelessWidget {
   String label;
-  String? Function(String?) validator ;
-  VoidCallback? onTap;
-  TextInputType textInputType;
-  Icon? icon;
+  String? Function(String?) validator;
+
+  Function? obscure;
+  TextInputType? textInputType;
+  Image? icon;
   bool obscureText;
+  Color color;
   TextEditingController textEditingController;
-  castomTextFormFiled({required this.label ,
+
+  castomTextFormFiled({required this.label ,required this.color,
     required this.validator , this.icon, this.textInputType = TextInputType.text,
-    required this.textEditingController,this.onTap,
+    required this.textEditingController,this.obscure,
     this.obscureText = false
   });
 
@@ -32,14 +35,14 @@ class castomTextFormFiled extends StatelessWidget {
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(
-              color: ColorAppEcommerce.whiteColor,
+              color: color,
               width: 2,
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(
-                color: ColorAppEcommerce.whiteColor,
+                color: color,
                 width: 2
 
         ),
@@ -59,11 +62,14 @@ class castomTextFormFiled extends StatelessWidget {
                   width: 2
               )
           ),
-            suffixIcon: IconButton(onPressed: onTap, icon: icon??Text("")),
-    ),
-        validator:validator,
-        keyboardType: textInputType,
-        controller: textEditingController,
+            suffixIcon:icon!= null ? IconButton(onPressed:(){
+              obscure?.call();
+            }, icon: icon!
+    ):null,
+        ),
+         validator:validator,
+         keyboardType: textInputType,
+         controller: textEditingController,
 
       ),
 

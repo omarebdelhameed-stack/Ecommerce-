@@ -4,10 +4,10 @@ import 'color_app_ecommerce.dart';
 class AppThemeEcommerce {
   static final ThemeData lightThemeEcommerce = ThemeData(
     primaryColor: ColorAppEcommerce.darkBlueColor,
-      scaffoldBackgroundColor:ColorAppEcommerce.darkBlueColor,
+      scaffoldBackgroundColor:ColorAppEcommerce.whiteColor,
     appBarTheme: AppBarTheme(
       iconTheme: IconThemeData(
-        color: ColorAppEcommerce.whiteColor
+        color: ColorAppEcommerce.darkBlueColor
       ),
       elevation: 0,
       backgroundColor: ColorAppEcommerce.whiteColor,
