@@ -11,7 +11,7 @@ class TextButtonApp extends StatelessWidget {
     return TextButton(
         onPressed:function,
         child:Text(buttonName,
-          style:Theme.of(context).textTheme.titleLarge?.copyWith(
+          style:Theme.of(context).textTheme.titleMedium?.copyWith(
               color: ColorAppEcommerce.whiteColor
           ),
         ),

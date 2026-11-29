@@ -11,7 +11,6 @@ import 'package:e_commerce/e_commerce/feature/homeScreen/home_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/resource/app_text.dart';
 import '../../../core/resource/color_app_ecommerce.dart';
@@ -52,9 +51,9 @@ class _SignInState extends State<SignIn> {
         }else if(state is LoginErrorState){
           DialogUtils.hideLoading(context);
           DialogUtils.showMessage(context: context,
-              message:state.failures.errorMessage ,
-              title: AppConstants.error,
-              negAction: (){},negActionName: AppConstants.Ok,
+            message:state.failures.errorMessage ,
+            title: AppConstants.error,
+            negAction: (){},negActionName: AppConstants.Ok,
           );
 
         }else if(state is LoginLoadingState) {
@@ -74,67 +73,75 @@ class _SignInState extends State<SignIn> {
                   children: [
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Image.asset(AppImages.routeImage,
-                    height: MediaQuery.of(context).size.height*0.2,
-                     width: MediaQuery.of(context).size.width*0.2,
+                      height: MediaQuery.of(context).size.height*0.2,
+                      width: MediaQuery.of(context).size.width*0.2,
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.welcome,
-                      style: Theme.of(context).textTheme.bodyLarge,),
+                      style:Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     Text(AuthText.pleaseSignIn,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: ColorAppEcommerce.whiteColor
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
                       ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.email,
-                      style: Theme.of(context).textTheme.bodySmall
-                      ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color:ColorAppEcommerce.whiteColor ,
-                        label: AuthText.enterEmail,
-                        validator: (email){
-                          return ValidatorTextApp.validatorEmail(email!);
-                        },
-                        textEditingController:viewModel.email ,
+                      label: AuthText.enterEmail,
+                      validator: (email){
+                        return ValidatorTextApp.validatorEmail(email!);
+                      },
+                      textEditingController:viewModel.email ,
                       textInputType: TextInputType.emailAddress,
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.password,
-                        style: Theme.of(context).textTheme.bodySmall
-                    ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color: ColorAppEcommerce.whiteColor,
-                        label: AuthText.enterPassword,
-                        validator: (password){
-                          return ValidatorTextApp.validatorPassword(password!);
-                        },
-                        textEditingController:viewModel.password,
-                      textInputType: TextInputType.phone,
-                      obscureText: viewModel.obscureText,
-                      obscure: (){
-                          viewModel.obscure();
-                          setState(() {
-
-                          });
+                      label: AuthText.enterPassword,
+                      validator: (password){
+                        return ValidatorTextApp.validatorPassword(password!);
                       },
-                        icon:Image.asset(IconImages.hideIcon),
+                      textEditingController:viewModel.password,
+                      textInputType: TextInputType.phone,
+                      obscureText: viewModel.obscurePassword,
+                      obscure: (){
+                        viewModel.obscure();
+                        setState(() {
+
+                        });
+                      },
+                      icon:Image.asset(IconImages.hideIcon),
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.001,),
-                    Container(
-                      margin: EdgeInsets.only(
-                          left: MediaQuery.of(context).size.width*0.5),
-                      child: TextButtonApp(
-                          function: (){},
-                          buttonName: AuthText.forgotPassword
-                      ),
+                    Row(
+                      children: [
+                        Container(
+                          margin: EdgeInsets.only(
+                              left: MediaQuery.of(context).size.width*0.5),
+                          child: TextButtonApp(
+                              function: (){},
+                              buttonName: AuthText.forgotPassword
+                          ),
+                        ),
+                      ],
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.03,),
 
                     ElevatedButtonApp(
-                      colorText:ColorAppEcommerce.darkBlueColor ,
-                       color:ColorAppEcommerce.whiteColor,
+                        colorText:ColorAppEcommerce.darkBlueColor ,
+                        color:ColorAppEcommerce.whiteColor,
                         function: (){
                           if(viewModel.formKey.currentState!.validate()){
                             viewModel.login(context);
@@ -145,14 +152,18 @@ class _SignInState extends State<SignIn> {
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Row(
                       children: [
-                        Text(AuthText.DoNotHaveAccount,
-                          style:Theme.of(context).textTheme.titleLarge?.copyWith(
-                            color: ColorAppEcommerce.whiteColor
-                          ),),
-                        TextButtonApp(function: (){
-                          Navigator.pushNamed(context, SignUp.routeName);
-                        },
+                        Expanded(
+                          child: Text(AuthText.DoNotHaveAccount,
+                            style:Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: ColorAppEcommerce.whiteColor
+                            ),),
+                        ),
+                        Expanded(
+                          child: TextButtonApp(function: (){
+                            Navigator.pushNamed(context, SignUp.routeName);
+                          },
                             buttonName: AuthText.createAcc,),
+                        ),
                       ],
                     )
                   ],

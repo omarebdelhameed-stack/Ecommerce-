@@ -33,6 +33,7 @@ class PlusAndMinceButton extends StatelessWidget {
                 cartProductEntity?.product?.id ?? "",
                 newCount,
               );
+
             },
             child: Image.asset(
               IconImages.minceIcon,
@@ -53,6 +54,7 @@ class PlusAndMinceButton extends StatelessWidget {
                 cartProductEntity?.product?.id ?? "",
                 newCount,
               );
+
             },
             child: Image.asset(
               IconImages.plusIcon,

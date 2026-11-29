@@ -27,31 +27,33 @@ class _CategoryTabState extends State<CategoryTab> {
 
   @override
   Widget build(BuildContext context) {
-    // 1. تعريف الكائن viewModel هنا
     final viewModel = ProductViewModel.get(context);
 
     return BlocBuilder<ProductViewModel, ProductState>(
-      builder: (context, state) {
-        final size = MediaQuery.of(context).size;
+      builder: (context, state)
+    {
+      final size = MediaQuery
+          .of(context)
+          .size;
 
-        if (state is ProductErrorState) {
-          return Center(
-            child: Text(state.failures.errorMessage),
-          );
-        }
+      if (state is ProductErrorState) {
+        return Center(
+          child: Text(state.failures.errorMessage),
+        );
+      }
 
-        return viewModel.product.isNotEmpty
-            ? Padding(
+      return viewModel.product.isNotEmpty ?
+             Padding(
           padding: const EdgeInsets.all(8.0),
              child: GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 0.7,
-            ),
+                crossAxisCount: 2,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 0.62,
+              ),
               itemBuilder: (context, index) {
               return CustomProductWidget(viewModel.product[index]);
             },

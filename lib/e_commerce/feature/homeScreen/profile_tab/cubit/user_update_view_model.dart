@@ -29,12 +29,21 @@ class UserUpdateViewModel extends Cubit<UserUpdateState> {
   TextEditingController name =  TextEditingController();
   TextEditingController currentPassword =  TextEditingController();
   TextEditingController rePassword =  TextEditingController();
-  TextEditingController password =  TextEditingController();
+  TextEditingController password = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  bool obscureText = false;
+  GlobalKey<FormState> formKeyPassword = GlobalKey<FormState>();
+
+  bool obscurePassword = true;
+  bool obscureRePassword = true;
 
   void obscure( ){
-    obscureText = !obscureText;
+    obscurePassword = !obscurePassword;
+    emit(UserUpdateInitialStateState());
+  }
+
+  void obscureRe( ){
+    obscureRePassword = !obscureRePassword;
+    emit(UserUpdateInitialStateState());
   }
 
   UpdateEmail()async{
@@ -44,11 +53,11 @@ class UserUpdateViewModel extends Cubit<UserUpdateState> {
             (failures) {
           emit(UserUpdateErrorState(failures));
         },
-    (response)
-    {
-      emit(UserUpdateSuccessState(response));
-      print("updateSusses");
-    });
+            (response)
+        {
+          emit(UserUpdateSuccessState(response));
+          print("updateSusses");
+        });
   }
 
   getUser() async {
@@ -94,16 +103,20 @@ class UserUpdateViewModel extends Cubit<UserUpdateState> {
   }
 
   void updatePassword()async{
+    if (state is UserUpdateLoadingState) return;
+    emit(UserUpdateLoadingState());
     var either = await updatePasswordUseCase.invoke(currentPassword.text,
         password.text, rePassword.text);
-    emit(UserUpdateLoadingState());
     either.fold(
             (failures) {
           emit(UpdatePasswordErrorState(failures));
         },
             (response){
+
           emit(UpdatePasswordSuccessState(response));
-          print("updateSusses");
+          currentPassword.clear();
+          password.clear();
+          rePassword.clear();
         });
 
   }

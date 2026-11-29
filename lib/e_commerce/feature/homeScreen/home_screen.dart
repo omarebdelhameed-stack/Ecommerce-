@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Expanded(
                       child: Container(
-                        height: size.height * 0.05, // ضبط ارتفاع شريط البحث
+                        height: size.height * 0.05,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           color: ColorAppEcommerce.whiteColor,

@@ -33,13 +33,11 @@ class _SignUpState extends State<SignUp> {
       bloc: viewModel,
       listener: (context, state) {
         if(state is RegisterSuccessState){
-          DialogUtils.hideLoading(context);
-          DialogUtils.showMessage(context: context,message:AppConstants.registerSuccess,
-              potActionName: AppConstants.Ok ,posAction: (){},title: AppConstants.success);
+
         }else if(state is RegisterErrorState){
-           DialogUtils.hideLoading(context);
-           DialogUtils.showMessage(context: context,message:state.failures.errorMessage,
-               potActionName: AppConstants.Ok ,posAction: (){},title: AppConstants.error);
+          DialogUtils.hideLoading(context);
+          DialogUtils.showMessage(context: context,message:state.failures.errorMessage,
+              potActionName: AppConstants.Ok ,posAction: (){},title: AppConstants.error);
         }else if (state is RegisterLoadingState){
           DialogUtils.showLoading(context);
         }
@@ -57,34 +55,34 @@ class _SignUpState extends State<SignUp> {
                   children: [
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Image.asset(AppImages.routeImage,
-                    height: MediaQuery.of(context).size.height*0.2,
-                     width: MediaQuery.of(context).size.width*0.2,
+                      height: MediaQuery.of(context).size.height*0.2,
+                      width: MediaQuery.of(context).size.width*0.2,
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.userName,
-                      style: Theme.of(context).textTheme.bodySmall
-                      ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color: ColorAppEcommerce.whiteColor,
-                        label: AuthText.enterName,
-                        validator: (name){
-                          print("name Validator");
-                          return ValidatorTextApp.validatorName(name!);
-                        },
-                        textEditingController: viewModel.name,
+                      label: AuthText.enterName,
+                      validator: (name){
+                        return ValidatorTextApp.validatorName(name!);
+                      },
+                      textEditingController: viewModel.name,
                       textInputType: TextInputType.text,
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.email,
-                        style: Theme.of(context).textTheme.bodySmall
-                    ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color: ColorAppEcommerce.whiteColor,
                       label: AuthText.enterEmail,
                       validator: (email){
-                        print("email Validator");
                         return ValidatorTextApp.validatorEmail(email!);
                       },
                       textEditingController:viewModel.email,
@@ -92,14 +90,14 @@ class _SignUpState extends State<SignUp> {
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.phone,
-                        style: Theme.of(context).textTheme.bodySmall
-                    ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color: ColorAppEcommerce.whiteColor,
                       label: AuthText.enterPhone,
                       validator: (phone){
-                        print("Phone Validator");
 
                         return ValidatorTextApp.validatorPhone(phone!);
                       },
@@ -108,14 +106,14 @@ class _SignUpState extends State<SignUp> {
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.password,
-                        style: Theme.of(context).textTheme.bodySmall
-                    ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color: ColorAppEcommerce.whiteColor,
                       label: AuthText.enterPassword,
                       validator: (password){
-                        print("Pass Validator");
 
                         return ValidatorTextApp.validatorPassword(password!);
                       },
@@ -123,7 +121,7 @@ class _SignUpState extends State<SignUp> {
                       textInputType: TextInputType.text,
 
                       icon: Image.asset(IconImages.hideIcon),
-                      obscureText:viewModel.obscureText,
+                      obscureText:viewModel.obscurePassword,
                       obscure:(){
                         viewModel.obscure();
                         setState(() {});
@@ -132,24 +130,24 @@ class _SignUpState extends State<SignUp> {
 
                     SizedBox(height:MediaQuery.of(context).size.height*0.02,),
                     Text(AuthText.rePassword,
-                        style: Theme.of(context).textTheme.bodySmall
-                    ),
+                      style:Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ColorAppEcommerce.whiteColor
+                      ),),
                     SizedBox(height:MediaQuery.of(context).size.height*0.01,),
                     castomTextFormFiled(
                       color: ColorAppEcommerce.whiteColor,
                       label: AuthText.enterRePassword,
                       validator: (rePassword){
-                        print("re Validator");
                         return ValidatorTextApp.validatorRePassword(rePassword!,viewModel.password.text);
                       },
                       textEditingController: viewModel.rePassword,
                       textInputType: TextInputType.text,
                       icon: Image.asset(IconImages.hideIcon),
-                      obscureText:viewModel.obscureText,
+                      obscureText:viewModel.obscureRePassword,
                       obscure:(){
-                        viewModel.obscure();
+                        viewModel.obscureRe();
                         setState(() {});
-                        },
+                      },
                     ),
                     SizedBox(height:MediaQuery.of(context).size.height*0.07,),
 

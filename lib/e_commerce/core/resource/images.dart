@@ -8,7 +8,7 @@ abstract class AppImages {
   static const String routeAppBar = '$imagePath/routeAppBar.png';
   static const String shop1 = '$imagePath/shop1.png';
   static const String shop2 = '$imagePath/shop2.png';
-  static const String shop3 = '$imagePath/shop3.png';
+  static const String shop4 = '$imagePath/shop4.jpg';
 }
 
 abstract class IconImages {
@@ -41,8 +41,8 @@ abstract class IconImages {
 }
 abstract class ListImages {
   static const List<String> shop = [
-    '$imagePath/shop2.png',
-    '$imagePath/shop1.png',
-    '$imagePath/shop3.png',
+    AppImages.shop1,
+    AppImages.shop2,
+    AppImages.shop4,
   ];
 }

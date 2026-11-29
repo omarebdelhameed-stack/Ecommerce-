@@ -44,7 +44,7 @@ class _ProfileTabState extends State<ProfileTab> {
             context: context,
             message: AppConstants.error,
             negAction: () {},
-            negActionName: "ok",
+            negActionName: "Ok",
           );
         } else if (state is UserUpdateErrorState) {
           DialogUtils.showMessage(
@@ -62,40 +62,41 @@ class _ProfileTabState extends State<ProfileTab> {
               horizontal: size.width * 0.04,
               vertical: size.height * 0.01,
             ),
-            child: Form(
-              key: viewModel.formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Logout Icon
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: IconButton(
-                      onPressed: () {
-                        SharedPreferencesUtils.removeData('token');
-                        Navigator.of(context).pushNamedAndRemoveUntil(
-                          SignIn.routeName,
-                              (route) => false,
-                        );
-                      },
-                      icon: Icon(
-                        Icons.logout,
-                        size: size.width * 0.065,
-                        color: ColorAppEcommerce.darkBlueColor,
-                      ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Logout Icon
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: IconButton(
+                    onPressed: () {
+                      SharedPreferencesUtils.removeData('token');
+                      Navigator.of(context).pushNamedAndRemoveUntil(
+                        SignIn.routeName,
+                            (route) => false,
+                      );
+                    },
+                    icon: Icon(
+                      Icons.logout,
+                      size: size.width * 0.065,
+                      color: ColorAppEcommerce.darkBlueColor,
                     ),
                   ),
+                ),
 
-                  Text(
-                      AuthText.changeNameEmail,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: ColorAppEcommerce.darkBlueColor,
-                      ),
-                    ),
+                Text(
+                  AuthText.changeNameEmail,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: ColorAppEcommerce.darkBlueColor,
+                  ),
+                ),
 
-                  SizedBox(height: size.height * 0.008),
+                SizedBox(height: size.height * 0.008),
 
-                  Container(
+                // ---------------- Name & Email Form ----------------
+                Form(
+                  key: viewModel.formKey,
+                  child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(25),
                       color: ColorAppEcommerce.whiteColor,
@@ -107,20 +108,20 @@ class _ProfileTabState extends State<ProfileTab> {
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start, // لمحاذاة الأطفال للجميع على اليسار
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(height: size.height * 0.01),
 
                           // User Name Label
-                         Text(
-                              AuthText.userName,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: ColorAppEcommerce.darkBlueColor,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 18,
-                              ),
-                              textAlign: TextAlign.left,
+                          Text(
+                            AuthText.userName,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: ColorAppEcommerce.darkBlueColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 18,
                             ),
+                            textAlign: TextAlign.left,
+                          ),
                           SizedBox(height: size.height * 0.008),
                           /// User Name Input
                           castomTextFormFiled(
@@ -137,13 +138,13 @@ class _ProfileTabState extends State<ProfileTab> {
 
                           /// Email Label
                           Text(
-                              AuthText.email,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: ColorAppEcommerce.darkBlueColor,
-                                fontSize: 18,
-                              ),
-                              textAlign: TextAlign.left,
+                            AuthText.email,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: ColorAppEcommerce.darkBlueColor,
+                              fontSize: 18,
                             ),
+                            textAlign: TextAlign.left,
+                          ),
 
                           SizedBox(height: size.height * 0.008),
 
@@ -179,19 +180,23 @@ class _ProfileTabState extends State<ProfileTab> {
                       ),
                     ),
                   ),
+                ),
 
-                  SizedBox(height: size.height * 0.02),
+                SizedBox(height: size.height * 0.02),
 
-                 Text(
-                      AuthText.changePassword,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: ColorAppEcommerce.darkBlueColor,
-                      ),
-                    ),
+                Text(
+                  AuthText.changePassword,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: ColorAppEcommerce.darkBlueColor,
+                  ),
+                ),
 
-                  SizedBox(height: size.height * 0.008),
+                SizedBox(height: size.height * 0.008),
 
-                  Container(
+                // ---------------- Password Form ----------------
+                Form(
+                  key: viewModel.formKeyPassword,
+                  child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(25),
                       color: ColorAppEcommerce.whiteColor,
@@ -203,16 +208,16 @@ class _ProfileTabState extends State<ProfileTab> {
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start, // لمحاذاة الأطفال للجميع على اليسار
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                              AuthText.currentPassword,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: ColorAppEcommerce.darkBlueColor,
-                                fontSize: 18,
-                              ),
-                              textAlign: TextAlign.left,
+                            AuthText.currentPassword,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: ColorAppEcommerce.darkBlueColor,
+                              fontSize: 18,
                             ),
+                            textAlign: TextAlign.left,
+                          ),
 
                           SizedBox(height: MediaQuery.of(context).size.height * 0.01),
                           castomTextFormFiled(
@@ -227,13 +232,13 @@ class _ProfileTabState extends State<ProfileTab> {
                           ),
                           SizedBox(height: MediaQuery.of(context).size.height * 0.02),
                           Text(
-                              AuthText.password,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: ColorAppEcommerce.darkBlueColor,
-                                fontSize: 18,
-                              ),
-                              textAlign: TextAlign.left,
+                            AuthText.password,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: ColorAppEcommerce.darkBlueColor,
+                              fontSize: 18,
                             ),
+                            textAlign: TextAlign.left,
+                          ),
 
                           SizedBox(height: MediaQuery.of(context).size.height * 0.01),
                           castomTextFormFiled(
@@ -246,7 +251,7 @@ class _ProfileTabState extends State<ProfileTab> {
                             textEditingController: viewModel.password,
                             textInputType: TextInputType.text,
                             icon: Image.asset(IconImages.hideIcon),
-                            obscureText: viewModel.obscureText,
+                            obscureText: viewModel.obscurePassword,
                             obscure: () {
                               viewModel.obscure();
                               setState(() {});
@@ -254,13 +259,13 @@ class _ProfileTabState extends State<ProfileTab> {
                           ),
                           SizedBox(height: MediaQuery.of(context).size.height * 0.02),
                           Text(
-                              AuthText.rePassword,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: ColorAppEcommerce.darkBlueColor,
-                                fontSize: 18,
-                              ),
-                              textAlign: TextAlign.left,
+                            AuthText.rePassword,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: ColorAppEcommerce.darkBlueColor,
+                              fontSize: 18,
                             ),
+                            textAlign: TextAlign.left,
+                          ),
 
                           SizedBox(height: MediaQuery.of(context).size.height * 0.01),
                           castomTextFormFiled(
@@ -276,9 +281,9 @@ class _ProfileTabState extends State<ProfileTab> {
                             textEditingController: viewModel.rePassword,
                             textInputType: TextInputType.text,
                             icon: Image.asset(IconImages.hideIcon),
-                            obscureText: viewModel.obscureText,
+                            obscureText: viewModel.obscureRePassword,
                             obscure: () {
-                              viewModel.obscure();
+                              viewModel.obscureRe();
                               setState(() {});
                             },
                           ),
@@ -290,7 +295,7 @@ class _ProfileTabState extends State<ProfileTab> {
                               colorText: ColorAppEcommerce.whiteColor,
                               color: ColorAppEcommerce.darkBlueColor,
                               function: () {
-                                if (viewModel.formKey.currentState!.validate()) {
+                                if (viewModel.formKeyPassword.currentState!.validate()) {
                                   viewModel.updatePassword();
                                 }
                               },
@@ -303,8 +308,8 @@ class _ProfileTabState extends State<ProfileTab> {
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );

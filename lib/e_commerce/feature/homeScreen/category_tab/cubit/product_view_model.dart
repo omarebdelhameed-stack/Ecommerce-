@@ -38,6 +38,7 @@ class ProductViewModel extends Cubit<ProductState>{
     var either = await addCart.invoke(productId);
     either.fold(
           (failures) {
+            print("AddToCart Error: ${failures.errorMessage}");
         emit(AddToCartErrorState(failures));
       },
           (response) {

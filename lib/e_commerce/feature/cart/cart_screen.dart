@@ -28,7 +28,7 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    return BlocBuilder<GetCartViewModel, CartState>(
+    return BlocBuilder<GetCartViewModel,CartState>(
       builder: (context, state) {
         return Scaffold(
             appBar: AppBar(
@@ -58,7 +58,7 @@ class _CartScreenState extends State<CartScreen> {
               ? Padding(
               padding: const EdgeInsets.all(8.0),
                 child: Column(
-              children: [
+                 children: [
                  Expanded(
                   child: ListView.builder(
                     itemCount:

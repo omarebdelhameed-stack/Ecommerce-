@@ -28,21 +28,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource{
       var response = await apiManager.postData(
           "${endPoint.signUp}",
           body: {
-        "name": name,
-        "password": password,
-        "rePassword": rePassword,
-        "email": email,
-        "phone": phone,
+            "name": name,
+            "email":email,
+            "password":password,
+            "rePassword":rePassword,
+            "phone":phone,
 
       }
       );
-
-      var updateResponse = SignUpResponseDto.fromJson(response.data);
+      print('RAW SIGNUP RESPONSE (${response.statusCode}): ${response.data}');
+      var signUpResponse = SignUpResponseDto.fromJson(response.data);
 
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return Right(updateResponse);
+        return Right(signUpResponse);
       } else {
-        return Left(ServerError(errorMessage: updateResponse.message!));
+        return Left(ServerError(errorMessage: signUpResponse.message!));
       }
     } else {
       return Left(NetworkError(errorMessage: AppConstants.noInternet));
@@ -63,12 +63,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource{
       }
       );
 
-      var updateResponse = SignInResponseDto.fromJson(response.data);
+      var signInResponse = SignInResponseDto.fromJson(response.data);
 
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return Right(updateResponse);
+        return Right(signInResponse);
       } else {
-        return Left(ServerError(errorMessage: updateResponse.message!));
+        return Left(ServerError(errorMessage: signInResponse.message!));
       }
     } else {
       return Left(NetworkError(errorMessage: AppConstants.noInternet));

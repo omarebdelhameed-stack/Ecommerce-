@@ -66,7 +66,7 @@ class CartItem extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       onPressed: () {
-                        GetCartViewModel.get(context).delCart(cartProductEntity.product?.id ??"");
+                        GetCartViewModel.get(context).delCart(cartProductEntity.product?.id ??"",);
                       },
                       icon: Icon(
                         Icons.delete,

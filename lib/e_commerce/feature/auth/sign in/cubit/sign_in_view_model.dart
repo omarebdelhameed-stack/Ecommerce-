@@ -10,14 +10,14 @@ class SignInViewModel extends Cubit<LoginState> {
   SignInUseCase useCase;
 
   TextEditingController email =
-  TextEditingController(text: "omar123456@ookok.com");
-
+  TextEditingController();
   TextEditingController password =
-  TextEditingController(text: "01020566");
+  TextEditingController();
+
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  bool obscureText = false;
+  bool obscurePassword = true;
 
   SignInViewModel({
     required this.useCase,
@@ -47,18 +47,18 @@ class SignInViewModel extends Cubit<LoginState> {
           ),
         );
         Navigator.pushNamed(context,HomeScreen.routeName);
-          },
+      },
     );
   }
 
 
 
-/// token =  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhM2ZmMTI3ZmMzM2Q4MDAxMjI1NmJiOCIsIm5hbWUiOiJvbWFyIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3ODY4MTIwMzksImV4cCI6MTc5NDU4ODAzOX0.LIX43_q-ja1b1cjwiJ-GB_MsCheB3wIAxEGoe2ajglM
 
 
 
   void obscure(){
-    obscureText = !obscureText;
+    obscurePassword = !obscurePassword;
+    emit(LoginInitState());
   }
 
 }

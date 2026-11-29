@@ -23,11 +23,13 @@ class DescriptionReadMore extends StatelessWidget {
         color: ColorAppEcommerce.darkBlueColor,
         fontWeight: FontWeight.bold,
       ),
-      lessStyle: TextStyle(
+      lessStyle:  TextStyle(
         color: ColorAppEcommerce.darkBlueColor,
         fontWeight: FontWeight.bold,
       ),
-      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+      style: TextStyle(
+        fontSize: Theme.of(context).textTheme.titleMedium?.fontSize,
+        fontWeight: Theme.of(context).textTheme.titleMedium?.fontWeight,
         color: ColorAppEcommerce.darkBlueColor,
       ),
     );

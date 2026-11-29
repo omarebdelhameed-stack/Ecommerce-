@@ -31,39 +31,38 @@ class _FavTabState extends State<FavTab> {
           );
         }
       },
-      builder: (context, state) {
-        var viewModel = GetWishViewModel.get(context);
-
-        if (state is loadingGetWishState && viewModel.wish.isEmpty) {
-          return Center(
-            child: CircularProgressIndicator(
-              color: ColorAppEcommerce.darkBlueColor,
-            ),
-          );
-        }
-
-        if (viewModel.wish.isEmpty && state is! loadingGetWishState) {
-          return const Center(child: Text("لا توجد منتجات في المفضلة"));
-        }
-
-        return SingleChildScrollView(
+      builder: (context, state){
+      var viewModel = GetWishViewModel.get(context);
+     return state is successGetWishState || state is successDelWishState?
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: SingleChildScrollView(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: viewModel.wish.length,
-                  itemBuilder: (context, index) {
-                    return WishItem(viewModel.wish[index]);
-                  },
-                ),
+            ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: viewModel.wish.length,
+                itemBuilder: (context, index) {
+                  return WishItem(
+                    viewModel.wish[index]
+                  );
+                },
               ),
-            ],
-          ),
+          ]
+            ),
+      ),
+
+      )
+
+        :
+       Center(
+         child: CircularProgressIndicator(
+         color: ColorAppEcommerce.darkBlueColor,
+         ),
         );
       },
+
     );
   }
 }
